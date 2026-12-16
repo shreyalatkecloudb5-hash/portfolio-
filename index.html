@@ -1,503 +1,1150 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- CHANGE: page title and description -->
-<title>Shreya Latke| Aspiring Cloud Application Developer</title>
-<meta name="description" content="Portfolio of Shreya Latke, an aspiring Cloud Application Developer.">
-<style>
-/* ===== THEME COLOURS (edit here to change the look) ===== */
-:root{--bg:#0a1128;--bg2:#0f1a3a;--card:#131f45;--text:#e6ecff;--muted:#a3b0d6;--blue:#3b82f6;--cyan:#22d3ee;--line:#243461;--shadow:0 10px 30px rgba(0,0,0,.35);--glow:0 0 24px rgba(34,211,238,.25);--nav:rgba(10,17,40,.88)}
-[data-theme="light"]{--bg:#f3f7ff;--bg2:#e6eefc;--card:#fff;--text:#0f1a3a;--muted:#46547d;--blue:#1d4ed8;--cyan:#0e7490;--line:#cdd9f2;--shadow:0 10px 30px rgba(15,26,58,.12);--glow:0 0 18px rgba(29,78,216,.15);--nav:rgba(243,247,255,.92)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,92%);margin:auto}
-section{padding:88px 0}
-section:nth-of-type(even){background:var(--bg2)}
-h1,h2,h3{line-height:1.2}
-h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:12px}
-.sub{color:var(--muted);margin-bottom:44px;max-width:60ch}
-.grad{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;border:2px solid var(--blue);background:transparent;color:var(--text);cursor:pointer;font-size:1rem;font-family:inherit;transition:.25s}
-.btn.primary{background:linear-gradient(90deg,var(--blue),var(--cyan));border-color:transparent;color:#04101f}
-.btn:hover{transform:translateY(-3px);box-shadow:var(--glow)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:var(--shadow),var(--glow)}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
-.reveal.show{opacity:1;transform:none}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ EDIT: Page title and description (shown in browser tab and search results) -->
+  <title>Your Name | Aspiring Cloud Engineer</title>
+  <meta name="description" content="Portfolio of Your Name, an aspiring Cloud Engineer showcasing skills, education, projects and certifications." />
+  <meta name="theme-color" content="#0a192f" />
 
-/* ===== NAVBAR ===== */
-header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-weight:800;font-size:1.25rem}
-.links{display:flex;gap:6px;list-style:none;align-items:center}
-.links a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:.95rem;transition:.2s}
-.links a:hover,.links a.active{color:var(--cyan);background:rgba(34,211,238,.1)}
-.links a.active{box-shadow:inset 0 -2px 0 var(--cyan)}
-.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
-.icon-btn:hover{border-color:var(--cyan)}
-#menuBtn{display:none}
-@media(max-width:900px){
- #menuBtn{display:block}
- .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 4%;border-bottom:1px solid var(--line);display:none}
- .links.open{display:flex}
- .links a{display:block;width:100%}
-}
+  <style>
+    /* =========================================================
+       1. THEME VARIABLES
+       Dark mode is the default. Light mode overrides below.
+       ✏️ You can change the accent colours here.
+       ========================================================= */
+    :root {
+      --bg: #0a192f;
+      --bg-alt: #0d2240;
+      --card: #112240;
+      --card-hover: #162b4d;
+      --text: #e6f1ff;
+      --text-muted: #a8b9d6;
+      --accent: #3b82f6;   /* blue */
+      --accent-2: #22d3ee; /* cyan */
+      --border: rgba(148, 197, 255, 0.16);
+      --shadow: 0 10px 30px rgba(2, 12, 27, 0.55);
+      --glow: 0 0 24px rgba(34, 211, 238, 0.28);
+      --gradient: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
+      --nav-bg: rgba(10, 25, 47, 0.85);
+      --radius: 16px;
+      --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
 
-/* ===== HERO ===== */
-#home{min-height:100vh;display:flex;align-items:center;padding-top:110px;background:radial-gradient(circle at 80% 20%,rgba(59,130,246,.22),transparent 45%),radial-gradient(circle at 10% 90%,rgba(34,211,238,.14),transparent 40%),var(--bg)}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:6px 0}
-.role{font-size:1.25rem;color:var(--cyan);font-weight:600}
-.typing{font-size:1.2rem;margin:12px 0;min-height:1.9em}
-.typing span{border-right:3px solid var(--cyan);padding-right:4px}
-.hero p.intro{color:var(--muted);max-width:56ch;margin-bottom:26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
-.social{display:flex;gap:12px}
-.social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
-.social a:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:var(--glow);transform:translateY(-3px)}
-svg{width:20px;height:20px;fill:currentColor}
-.photo{justify-self:center;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 0 40px rgba(34,211,238,.35);animation:float 5s ease-in-out infinite}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--bg);background:var(--card);display:block}
-@keyframes float{50%{transform:translateY(-12px)}}
-@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.hero p.intro{margin-inline:auto}.cta,.social{justify-content:center}.photo{order:-1}}
+    [data-theme="light"] {
+      --bg: #f4f8ff;
+      --bg-alt: #e8f0fc;
+      --card: #ffffff;
+      --card-hover: #f7faff;
+      --text: #0f1f3a;
+      --text-muted: #44597a;
+      --accent: #1d4ed8;
+      --accent-2: #0e7490;
+      --border: rgba(29, 78, 216, 0.16);
+      --shadow: 0 10px 30px rgba(15, 31, 58, 0.12);
+      --glow: 0 0 24px rgba(29, 78, 216, 0.18);
+      --gradient: linear-gradient(135deg, #1d4ed8 0%, #0e7490 100%);
+      --nav-bg: rgba(244, 248, 255, 0.9);
+    }
 
-/* ===== ABOUT ===== */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.facts{list-style:none;display:grid;gap:14px}
-.facts li{display:flex;gap:10px;flex-wrap:wrap}
-.facts b{color:var(--cyan);min-width:150px}
-@media(max-width:800px){.about{grid-template-columns:1fr}}
+    /* =========================================================
+       2. BASE / RESET
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button, input, textarea { font: inherit; color: inherit; }
 
-/* ===== SKILLS ===== */
-.cat{margin:34px 0 14px;font-size:1.2rem;color:var(--cyan)}
-.skill{display:flex;align-items:center;gap:14px;padding:18px 20px}
-.skill i{font-style:normal;font-size:1.6rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(59,130,246,.15)}
-.skill span{font-weight:600}
+    /* Keyboard focus indicator */
+    :focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
 
-/* ===== TIMELINE ===== */
-.timeline{position:relative;padding-left:34px;max-width:780px}
-.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--blue),var(--cyan));border-radius:3px}
-.tl{position:relative;margin-bottom:26px}
-.tl:before{content:"";position:absolute;left:-34px;top:26px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--cyan);box-shadow:var(--glow)}
-.tl h3{margin-bottom:6px}
-.tl p{color:var(--muted)}
+    .skip-link {
+      position: absolute; left: -999px; top: 8px;
+      background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 8px; z-index: 2000;
+    }
+    .skip-link:focus { left: 8px; }
 
-/* ===== PROJECTS ===== */
-.proj{display:flex;flex-direction:column;gap:12px}
-.proj ul{margin-left:18px;color:var(--muted);font-size:.95rem}
-.badges{display:flex;flex-wrap:wrap;gap:8px}
-.badge{font-size:.78rem;padding:4px 12px;border-radius:999px;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
-.proj .cta{margin:auto 0 0;padding-top:8px}
-.proj .btn{padding:8px 16px;font-size:.9rem}
-.grid.wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 90px 0; }
+    section:nth-of-type(even) { background: var(--bg-alt); }
 
-/* ===== CERTS ===== */
-.cert p{color:var(--muted);font-size:.95rem}
-.cert .btn{margin-top:14px;padding:8px 16px;font-size:.9rem}
-.extra{margin-top:28px;border-style:dashed}
-.extra ul{margin:10px 0 0 18px;color:var(--muted)}
+    .section-title { text-align: center; margin-bottom: 52px; }
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      display: inline-block;
+      position: relative;
+      padding-bottom: 14px;
+    }
+    .section-title h2::after {
+      content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+      width: 70px; height: 4px; border-radius: 4px; background: var(--gradient);
+    }
+    .section-title p { color: var(--text-muted); margin-top: 14px; }
 
-/* ===== CONTACT ===== */
-.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
-.info{display:grid;gap:18px;align-content:start}
-.info p b{display:block;color:var(--cyan)}
-form{display:grid;gap:14px}
-label{font-size:.9rem;font-weight:600}
-input,textarea{width:100%;padding:12px 14px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-input:focus,textarea:focus{border-color:var(--cyan);outline:none;box-shadow:var(--glow)}
-textarea{min-height:130px;resize:vertical}
-.err{color:#ff8a8a;font-size:.82rem;min-height:1.1em;display:block}
-[data-theme="light"] .err{color:#b91c1c}
-#status{font-size:.92rem;color:var(--muted)}
-@media(max-width:800px){.contact{grid-template-columns:1fr}}
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
 
-/* ===== FOOTER ===== */
-footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 24px}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-footer h4{margin-bottom:10px;color:var(--cyan)}
-footer ul{list-style:none;display:grid;gap:6px;color:var(--muted)}
-footer a:hover{color:var(--cyan)}
-.fbot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.88rem}
-@media(max-width:800px){.fgrid{grid-template-columns:1fr}}
-/* ===== EXTRA DETAILS ===== */
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:60}
-.focus{margin-top:22px}
-.focus .card h3{margin-bottom:8px;color:var(--cyan);font-size:1.05rem}
-.focus .card p{color:var(--muted);font-size:.95rem}
-details{border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.93rem}
-summary{cursor:pointer;font-weight:600;color:var(--text)}
-summary:hover{color:var(--cyan)}
-details ol{margin:10px 0 0 20px;display:grid;gap:4px}
-.tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);margin-bottom:6px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style>
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+      padding: 12px 26px; border-radius: 50px; font-weight: 600; cursor: pointer;
+      border: 2px solid transparent; transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+      font-size: 0.97rem;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--gradient); color: #fff; box-shadow: var(--glow); }
+    .btn-primary:hover { box-shadow: 0 0 32px rgba(34, 211, 238, 0.5); }
+    .btn-outline { border-color: var(--accent-2); color: var(--accent-2); background: transparent; }
+    .btn-outline:hover { background: var(--accent-2); color: #04121f; }
+    .btn-sm { padding: 8px 18px; font-size: 0.88rem; }
+
+    /* Entrance animation (activated by JavaScript) */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* =========================================================
+       3. NAVIGATION BAR
+       ========================================================= */
+    header.navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    header.navbar.scrolled { box-shadow: var(--shadow); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-size: 1.35rem; font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a.nav-link {
+      padding: 8px 14px; border-radius: 8px; font-size: 0.93rem; font-weight: 500;
+      color: var(--text-muted); position: relative; transition: color 0.25s;
+    }
+    .nav-links a.nav-link::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px;
+      background: var(--gradient); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+    }
+    .nav-links a.nav-link:hover, .nav-links a.nav-link.active { color: var(--accent-2); }
+    .nav-links a.nav-link:hover::after, .nav-links a.nav-link.active::after { transform: scaleX(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--card); cursor: pointer; display: grid; place-items: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .icon-btn:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #themeToggle .sun { display: none; }
+    [data-theme="light"] #themeToggle .sun { display: block; }
+    [data-theme="light"] #themeToggle .moon { display: none; }
+
+    .hamburger { display: none; }
+
+    /* =========================================================
+       4. HOME / HERO
+       ========================================================= */
+    #home { min-height: 100vh; display: flex; align-items: center; padding-top: 120px; position: relative; overflow: hidden; }
+    #home::before, #home::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.25; z-index: 0; pointer-events: none;
+    }
+    #home::before { width: 380px; height: 380px; background: #3b82f6; top: 8%; left: -120px; }
+    #home::after { width: 340px; height: 340px; background: #22d3ee; bottom: 4%; right: -100px; }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 48px;
+    }
+    .hero-greeting { color: var(--accent-2); font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+    .hero-text h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.15; margin-bottom: 10px; }
+    .hero-text h2 { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
+    .typed-line { font-size: clamp(1.05rem, 2.4vw, 1.35rem); min-height: 2em; margin-bottom: 18px; }
+    .typed-line .typed { color: var(--accent-2); font-weight: 700; }
+    .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent-2); margin-left: 3px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-text p.intro { color: var(--text-muted); max-width: 560px; margin-bottom: 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+    .social-row { display: flex; gap: 12px; }
+    .social-row a {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid var(--border); background: var(--card); transition: transform 0.25s, box-shadow 0.25s, color 0.25s;
+    }
+    .social-row a:hover { transform: translateY(-4px); box-shadow: var(--glow); color: var(--accent-2); }
+    .social-row svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .hero-photo { display: flex; justify-content: center; }
+    .photo-frame {
+      width: min(340px, 78vw); aspect-ratio: 1; border-radius: 50%; padding: 6px;
+      background: var(--gradient); box-shadow: var(--glow), var(--shadow);
+      animation: float 5s ease-in-out infinite; position: relative;
+    }
+    .photo-frame::before {
+      content: ""; position: absolute; inset: -14px; border-radius: 50%;
+      border: 2px dashed var(--accent-2); opacity: 0.45; animation: spin 24s linear infinite;
+    }
+    .photo-frame .photo-inner {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--card);
+      display: grid; place-items: center; font-size: 4rem; font-weight: 800;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =========================================================
+       5. ABOUT
+       ========================================================= */
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; }
+    .info-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+    }
+    .info-card li { padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
+    .info-card li:last-child { border-bottom: 0; }
+    .info-card .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-2); font-weight: 700; }
+    .info-card .value { overflow-wrap: anywhere; }
+
+    /* =========================================================
+       6. SKILLS
+       ========================================================= */
+    .skill-category { margin-bottom: 42px; }
+    .skill-category h3 { font-size: 1.25rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .skill-category h3::before { content: ""; width: 6px; height: 24px; border-radius: 4px; background: var(--gradient); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 14px; text-align: center; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .skill-card:hover { transform: translateY(-8px); border-color: var(--accent-2); box-shadow: var(--glow), var(--shadow); background: var(--card-hover); }
+    .skill-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+    .skill-name { font-weight: 600; font-size: 0.97rem; }
+
+    /* =========================================================
+       7. EDUCATION TIMELINE
+       ========================================================= */
+    .timeline { position: relative; max-width: 820px; margin: 0 auto; padding-left: 36px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--gradient);
+    }
+    .timeline-item { position: relative; margin-bottom: 34px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -33px; top: 24px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--bg); border: 4px solid var(--accent-2); box-shadow: var(--glow);
+    }
+    .timeline-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 26px; box-shadow: var(--shadow); transition: transform 0.3s, border-color 0.3s;
+    }
+    .timeline-card:hover { transform: translateX(6px); border-color: var(--accent-2); }
+    .timeline-card h3 { font-size: 1.2rem; margin-bottom: 4px; }
+    .timeline-card .sub { color: var(--accent-2); font-weight: 600; margin-bottom: 10px; }
+    .timeline-card li { color: var(--text-muted); padding: 3px 0; }
+    .timeline-card li strong { color: var(--text); }
+
+    /* =========================================================
+       8. PROJECTS
+       ========================================================= */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+    }
+    .project-card:hover { transform: translateY(-10px); border-color: var(--accent-2); box-shadow: var(--glow), var(--shadow); }
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .project-card .desc { color: var(--text-muted); margin-bottom: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 50px;
+      background: rgba(34, 211, 238, 0.12); color: var(--accent-2); border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+    .project-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-2); margin-bottom: 6px; }
+    .features { margin-bottom: 22px; flex: 1; }
+    .features li { color: var(--text-muted); font-size: 0.93rem; padding: 2px 0 2px 20px; position: relative; }
+    .features li::before { content: "▹"; position: absolute; left: 0; color: var(--accent-2); }
+    .project-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* =========================================================
+       9. CERTIFICATIONS
+       ========================================================= */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; margin-bottom: 50px; }
+    .cert-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow); border-top: 4px solid var(--accent-2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .cert-card:hover { transform: translateY(-8px); box-shadow: var(--glow), var(--shadow); }
+    .cert-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .cert-card li { color: var(--text-muted); font-size: 0.93rem; padding: 3px 0; overflow-wrap: anywhere; }
+    .cert-card li strong { color: var(--text); }
+    .cert-card .btn { margin-top: 16px; }
+
+    .extra-title { text-align: center; font-size: 1.35rem; margin-bottom: 24px; }
+    .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .extra-card {
+      background: var(--card); border: 1px dashed var(--accent-2); border-radius: var(--radius);
+      padding: 22px; transition: transform 0.3s;
+    }
+    .extra-card:hover { transform: translateY(-5px); }
+    .extra-card h4 { margin-bottom: 6px; color: var(--accent-2); }
+    .extra-card p { color: var(--text-muted); font-size: 0.93rem; }
+
+    /* =========================================================
+       10. CONTACT
+       ========================================================= */
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
+    .contact-list { display: grid; gap: 16px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: center; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .contact-item:hover { transform: translateX(6px); border-color: var(--accent-2); }
+    .contact-item .ci-icon {
+      width: 46px; height: 46px; border-radius: 12px; background: var(--gradient); color: #fff;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .contact-item .ci-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-item .ci-icon svg.filled { fill: currentColor; stroke: none; }
+    .contact-item .ci-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-2); font-weight: 700; }
+    .contact-item .ci-value { overflow-wrap: anywhere; }
+
+    form.contact-form {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 30px; box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg);
+      border: 1px solid var(--border); transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22); }
+    .form-group.invalid input, .form-group.invalid textarea { border-color: #f87171; }
+    .error-msg { color: #f87171; font-size: 0.82rem; margin-top: 4px; min-height: 1.1em; }
+    [data-theme="light"] .error-msg { color: #b91c1c; }
+    .form-status { margin-top: 14px; font-size: 0.92rem; color: var(--text-muted); min-height: 1.4em; }
+
+    /* =========================================================
+       11. FOOTER
+       ========================================================= */
+    footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 60px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+    footer h3 { margin-bottom: 14px; font-size: 1.1rem; }
+    footer p, footer li { color: var(--text-muted); font-size: 0.95rem; }
+    footer li { padding: 3px 0; }
+    footer li a:hover, footer p a:hover { color: var(--accent-2); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 22px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 14px; font-size: 0.88rem; color: var(--text-muted);
+    }
+    .to-top {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 50px;
+      border: 1px solid var(--accent-2); color: var(--accent-2); background: transparent; cursor: pointer; font-weight: 600;
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+    .to-top:hover { background: var(--accent-2); color: #04121f; transform: translateY(-3px); }
+
+    /* =========================================================
+       12. RESPONSIVE DESIGN
+       ========================================================= */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-photo { order: -1; }
+      .hero-text p.intro { margin-left: auto; margin-right: auto; }
+      .hero-buttons, .social-row { justify-content: center; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 860px) {
+      .hamburger { display: grid; }
+      .nav-links {
+        position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+        background: var(--bg); border-bottom: 1px solid var(--border); padding: 14px 20px 22px;
+        max-height: calc(100vh - 68px); overflow-y: auto;
+        transform: translateY(-120%); opacity: 0; visibility: hidden;
+        transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s;
+      }
+      .nav-links.open { transform: none; opacity: 1; visibility: visible; }
+      .nav-links a.nav-link { padding: 14px 10px; font-size: 1rem; }
+      .nav-links a.nav-link::after { left: 10px; right: auto; width: 40px; }
+    }
+
+    @media (max-width: 560px) {
+      section { padding: 70px 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-buttons .btn { width: 100%; }
+      form.contact-form { padding: 22px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Respect users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
+
 <body>
-<div id="bar" aria-hidden="true"></div>
+  <a href="#home" class="skip-link">Skip to main content</a>
 
-<!-- ================= NAVIGATION BAR ================= -->
-<header>
-<nav class="wrap" aria-label="Main navigation">
-  <!-- CHANGE: Shreya (logo) -->
-  <a href="#home" class="logo grad">Shreya</a>
-  <ul class="links" id="links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About Me</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div style="display:flex;gap:8px">
-    <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark mode">🌙</button>
-    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-  </div>
-</nav>
-</header>
+  <!-- =========================================================
+       1. NAVIGATION BAR
+       ✏️ EDIT: Replace "Your Name" with your real name (logo text).
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo gradient-text" aria-label="Go to top">Your Name</a>
 
-<main>
-<!-- ================= HOME / PROFILE ================= -->
-<section id="home">
-<div class="wrap hero">
-  <div>
-    <p>Hello, I'm</p>
-    <!-- CHANGE: Full name -->
-    <h1 class="grad">Shreya Latke</h1>
-    <p class="role">Aspiring Cloud Application Developer</p>
-    <!-- CHANGE: animated interests (see "phrases" in the script at the bottom) -->
-    <p class="typing">I'm into <span id="typed"></span></p>
-    <!-- CHANGE: short introduction -->
-    <p class="intro">B.Com (Computer Application) at C.T. Bora College, working towards a career as a cloud application developer. I enjoy building, deploying, and troubleshooting applications in the cloud, and I'm looking for an opportunity to apply my skills and keep learning.</p>
-    <div class="cta">
-      <!-- Place resume.pdf in the same folder as this file -->
-      <a class="btn primary" href="resume.pdf" download>Download Resume</a>
-      <a class="btn" href="#projects">View Projects</a>
-      <a class="btn" href="#contact">Contact Me</a>
-    </div>
-    <div class="social">
-      <!-- CHANGE: LinkedIn and GitHub URLs -->
-      <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.75 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67s-1.88 1.27-1.88 2.59V21h-4z"/></svg></a>
-      <a href="https://github.com/your-github-username" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
-    </div>
-  </div>
-  <!-- Use a local image named profile.jpg in the same folder -->
-  <div class="photo"><img src="shreya.jpeg" alt="Portrait of Shreya" width="320" height="320"></div>
-</div>
-</section>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About Me</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-<!-- ================= ABOUT ME ================= -->
-<section id="about">
-<div class="wrap">
-  <h2 class="reveal">About Me</h2>
-  <p class="sub reveal">A little about who I am and where I'm headed.</p>
-  <div class="about">
-    <!-- CHANGE: introduction text -->
-    <div class="card reveal">
-      <p>I'm passionate about technology and how cloud computing lets people build and scale applications quickly. I enjoy solving problems, understanding how systems fit together, and learning something new every week.</p>
-      <br>
-      <p>I learn best by doing: setting up servers, deploying websites, and fixing what breaks along the way.</p>
-    </div>
-    <!-- CHANGE: all the details below -->
-    <ul class="facts card reveal">
-      <li><b>Name:</b> Shreya Latke</li>
-      <li><b>Location:</b> Your City</li>
-      <li><b>Qualification:</b> B.Com (Computer Application)</li>
-      <li><b>College:</b> C.T. Bora College</li>
-      <li><b>Interests:</b> Cloud Computing, DevOps, Web Development</li>
-      <li><b>Career Objective:</b> To work as a cloud application developer</li>
-    </ul>
-  </div>
-  <!-- CHANGE: rewrite these three cards in your own words -->
-  <div class="grid focus">
-    <div class="card reveal"><h3>Cloud Infrastructure</h3><p>Launching and securing servers, storage, and networks on AWS, and understanding how the pieces connect.</p></div>
-    <div class="card reveal"><h3>Deployment and Automation</h3><p>Getting applications from my laptop to a live server, and learning tools like Git, Docker, and Jenkins to make that repeatable.</p></div>
-    <div class="card reveal"><h3>Continuous Learning</h3><p>Building small projects, reading documentation, and working toward real-world cloud skills one step at a time.</p></div>
-  </div>
-</div>
-</section>
-
-<!-- ================= TECHNICAL SKILLS ================= -->
-<!-- CHANGE: edit, add or remove any <div class="card skill"> below. Icon = emoji in <i>, name = <span> -->
-<section id="skills">
-<div class="wrap">
-  <h2 class="reveal">Technical Skills</h2>
-  <p class="sub reveal">Tools and technologies I work with.</p>
-
-  <h3 class="cat reveal">Cloud Computing</h3>
-  <div class="grid">
-    <div class="card skill reveal"><i>☁️</i><span>Amazon Web Services (AWS)</span></div>
-    <div class="card skill reveal"><i>🖥️</i><span>Amazon EC2</span></div>
-    <div class="card skill reveal"><i>🪣</i><span>Amazon S3</span></div>
-    <div class="card skill reveal"><i>🔐</i><span>IAM</span></div>
-    <div class="card skill reveal"><i>🌐</i><span>VPC</span></div>
-  </div>
-
-  <h3 class="cat reveal">Operating Systems</h3>
-  <div class="grid">
-    <div class="card skill reveal"><i>🐧</i><span>Linux</span></div>
-    <div class="card skill reveal"><i>🪟</i><span>Windows Server</span></div>
-    <div class="card skill reveal"><i>⌨️</i><span>Command Line Interface</span></div>
-  </div>
-
-  <h3 class="cat reveal">Programming and Web Technologies</h3>
-  <div class="grid">
-    <div class="card skill reveal"><i>📄</i><span>HTML</span></div>
-    <div class="card skill reveal"><i>🎨</i><span>CSS</span></div>
-    <div class="card skill reveal"><i>⚡</i><span>JavaScript</span></div>
-    <div class="card skill reveal"><i>🐍</i><span>Python</span></div>
-  </div>
-
-  <h3 class="cat reveal">DevOps and Other Tools</h3>
-  <div class="grid">
-    <div class="card skill reveal"><i>🔀</i><span>Git and GitHub</span></div>
-    <div class="card skill reveal"><i>🐳</i><span>Docker</span></div>
-    <div class="card skill reveal"><i>⚙️</i><span>Jenkins</span></div>
-    <div class="card skill reveal"><i>📡</i><span>Networking</span></div>
-    <div class="card skill reveal"><i>🧩</i><span>IIS Web Server</span></div>
-  </div>
-</div>
-</section>
-
-<!-- ================= EDUCATION ================= -->
-<!-- CHANGE: all placeholder details. Copy a <div class="tl"> block to add more entries -->
-<section id="education">
-<div class="wrap">
-  <h2 class="reveal">Education</h2>
-  <p class="sub reveal">My academic journey so far.</p>
-  <div class="timeline">
-    <div class="tl card reveal">
-      <h3>Graduation: B.Com (Computer Application)</h3>
-      <p>College: C.T. Bora College</p>
-      <p>University: Savitribai Phule Pune Uneversity</p>
-      <p>Duration: 2027</p>
-      <p>CGPA / Percentage: 8.45</p>
-    </div>
-    <div class="tl card reveal">
-      <h3>Higher Secondary Education</h3>
-      <p>College: Shri Mallikarjun Vidyalaya Nhavre</p>
-      <p>Passing Year: 2023-24</p>
-      <p>Percentage: 62.33%</p>
-    </div>
-    <div class="tl card reveal">
-      <h3>Secondary Education</h3>
-      <p>School: Shri Datta Madhyamik Vidyalaya Gunat</p>
-      <p>Passing Year: 2021-22</p>
-      <p>Percentage: 71.00%</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ================= PROJECTS ================= -->
-<!-- CHANGE: titles, descriptions, badges, features and the two links in each card (replace the "#" placeholders) -->
-<section id="projects">
-<div class="wrap">
-  <h2 class="reveal">Projects and Demonstrations</h2>
-  <p class="sub reveal">Hands-on work you can explore.</p>
-  <div class="grid wide">
-
-    <!-- PROJECT 1 -->
-    <article class="card proj reveal">
-      <h3>Personal Portfolio Deployment on AWS</h3>
-      <p>A responsive personal portfolio website deployed on an AWS EC2 Windows Server instance using IIS Web Server.</p>
-      <div class="badges"><span class="badge">AWS EC2</span><span class="badge">Windows Server</span><span class="badge">IIS</span><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span></div>
-      <ul><li>Responsive, mobile-friendly design</li><li>Hosted on an EC2 instance with IIS</li><li>Publicly reachable over HTTP</li></ul>
-      <!-- CHANGE: adjust these steps to match what you actually did -->
-      <details><summary>How it was deployed</summary>
-        <ol><li>Launch a Windows Server EC2 instance.</li><li>Allow HTTP (port 80) in the security group.</li><li>Install the IIS Web Server role.</li><li>Copy the site files into the IIS web root.</li><li>Open the instance's public address in a browser.</li></ol>
-      </details>
-      <div class="cta">
-        <a class="btn" href="#" target="_blank" rel="noopener">GitHub Source Code</a> <!-- CHANGE: GitHub link -->
-        <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a> <!-- CHANGE: live demo link -->
-      </div>
-    </article>
-
-    <!-- PROJECT 2 -->
-    <article class="card proj reveal">
-      <span class="tag">Sample: replace with your project</span>
-      <h3>Static Website Hosting</h3>
-      <p>Your Project Description.</p>
-      <div class="badges"><span class="badge">Your Technologies</span></div>
-      <ul><li>Your Feature 1</li><li>Your Feature 2</li><li>Your Feature 3</li></ul>
-      <details><summary>What I learned</summary><p style="margin-top:8px">Your Learning Outcome.</p></details>
-      <div class="cta">
-        <a class="btn" href="#" target="_blank" rel="noopener">GitHub Source Code</a>
-        <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
-      </div>
-    </article>
-
-    <!-- PROJECT 3 -->
-    <article class="card proj reveal">
-      <!-- CHANGE: write the real description, technologies and features of this project -->
-      <h3>Smart Agricultural System</h3>
-      <p>Your Project Description.</p>
-      <div class="badges"><span class="badge">Your Technologies</span></div>
-      <ul><li>Your Feature 1</li><li>Your Feature 2</li><li>Your Feature 3</li></ul>
-      <div class="cta">
-        <a class="btn" href="#" target="_blank" rel="noopener">GitHub Source Code</a>
-        <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
-      </div>
-    </article>
-
-  </div>
-</div>
-</section>
-
-<!-- ================= CERTIFICATIONS AND ACHIEVEMENTS ================= -->
-<!-- CHANGE: certification details. Copy a <div class="card cert"> to add more -->
-<section id="certifications">
-<div class="wrap">
-  <h2 class="reveal">Certifications and Achievements</h2>
-  <p class="sub reveal">Only add credentials you have actually earned.</p>
-  <div class="grid">
-    <!-- CHANGE: when you earn a certificate, copy this card and fill it in (name, organization, date, ID, verify link) -->
-    <div class="card cert reveal">
-      <h3>Certifications</h3>
-      <p>No certifications yet. This section will be updated as I complete them.</p>
-    </div>
-  </div>
-  </div>
-  <!-- CHANGE: add your own items to each list, or delete the ones you don't need -->
-  <div class="grid" style="margin-top:22px">
-    <div class="card extra reveal"><h3>Training Programs</h3><ul><li>Nothing added yet</li></ul></div>
-    <div class="card extra reveal"><h3>Internships</h3><ul><li>Nothing added yet</li></ul></div>
-    <div class="card extra reveal"><h3>Workshops</h3><ul><li>Nothing added yet</li></ul></div>
-    <div class="card extra reveal"><h3>Hackathons</h3><ul><li>Nothing added yet</li></ul></div>
-    <div class="card extra reveal"><h3>Achievements</h3><ul><li>Nothing added yet</li></ul></div>
-  </div>
-</div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section id="contact">
-<div class="wrap">
-  <h2 class="reveal">Contact</h2>
-  <p class="sub reveal">Have an opportunity or a question? Send me a message.</p>
-  <div class="contact">
-    <!-- CHANGE: contact details -->
-    <div class="info card reveal">
-      <p><b>Email</b><a href="mailto:sheryalatke25@gmail.com">shreyalatke25@gmail.com</a></p>
-      <p><b>Phone</b>7709980840</p>
-      <p><b>Location</b>Pune </p>
-      <p><b>LinkedIn</b><a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener">Your LinkedIn Profile</a></p>
-      <p><b>GitHub</b><a href="https://github.com/your-github-username" target="_blank" rel="noopener">Your GitHub Profile</a></p>
-    </div>
-    <!-- No backend: the form opens the visitor's email app (mailto) -->
-    <form class="card reveal" id="form" novalidate>
-      <div><label for="fn">Your Name</label><input id="fn" autocomplete="name"><span class="err"></span></div>
-      <div><label for="fe">Your Email</label><input id="fe" type="email" autocomplete="email"><span class="err"></span></div>
-      <div><label for="fs">Subject</label><input id="fs"><span class="err"></span></div>
-      <div><label for="fm">Message</label><textarea id="fm"></textarea><span class="err"></span></div>
-      <button class="btn primary" type="submit">Send Message</button>
-      <p id="status" role="status"></p>
-    </form>
-  </div>
-</div>
-</section>
-</main>
-
-<!-- ================= FOOTER ================= -->
-<footer>
-<div class="wrap">
-  <div class="fgrid">
-    <div>
-      <h4>Shreya Latke</h4>
-      <p style="color:var(--muted)">Aspiring Cloud Application Developer focused on cloud computing, DevOps, and web development.</p>
-      <div class="social" style="margin-top:14px">
-        <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.75 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67s-1.88 1.27-1.88 2.59V21h-4z"/></svg></a>
-        <a href="https://github.com/your-github-username" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+      <div class="nav-actions">
+        <!-- Light / Dark mode toggle -->
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark mode" title="Toggle theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <!-- Hamburger menu (mobile only) -->
+        <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
     </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul><li><a href="#home">Home</a></li><li><a href="#about">About Me</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HOME / PROFILE (HERO) SECTION
+         ✏️ EDIT: Name, title, intro, links, resume and photo.
+         📷 Place your photo in the same folder and name it: profile.jpg
+         📄 Place your resume in the same folder and name it: resume.pdf
+         ========================================================= -->
+    <section id="home">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="hero-greeting">👋 Hello, I'm</p>
+          <h1 class="gradient-text">Fate</h1>
+          <h2>Aspiring Cloud Engineer</h2>
+
+          <!-- Animated text. ✏️ EDIT the interests in the "typedWords" array in the script at the bottom. -->
+          <p class="typed-line" aria-live="off">
+            I am passionate about <span class="typed" id="typed"></span><span class="cursor" aria-hidden="true"></span>
+          </p>
+
+          <!-- ✏️ EDIT: Short professional introduction -->
+          <p class="intro">
+            A motivated computer science student who enjoys building and deploying reliable, scalable
+            solutions on the cloud. I am eager to learn, solve real-world problems and grow into a skilled Cloud Engineer.
+          </p>
+
+          <div class="hero-buttons">
+            <!-- 📄 Resume file must be named resume.pdf -->
+            <a class="btn btn-primary" href="resume.pdf" download>⬇ Download Resume</a>
+            <a class="btn btn-outline" href="#projects">View Projects</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          </div>
+
+          <!-- ✏️ EDIT: Replace the LinkedIn and GitHub URLs -->
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile photograph. If profile.jpg is missing, a placeholder with initials is shown. -->
+        <div class="hero-photo reveal">
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="Blazer.jpg" alt="Profile photograph of Your Name"
+                   onerror="this.style.display='none'; this.parentNode.insertAdjacentHTML('beforeend','<span class=&quot;gradient-text&quot;>YN</span>');" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME SECTION
+         ✏️ EDIT: Replace all "Your ..." placeholders.
+         ========================================================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>About Me</h2>
+          <p>A little about who I am and where I'm heading</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <!-- ✏️ EDIT: Write your own introduction -->
+            <p>
+              I am a computer science student with a strong passion for technology, especially cloud computing.
+              I enjoy understanding how modern applications are built, deployed and scaled, and I love turning
+              ideas into working solutions.
+            </p>
+            <p>
+              Problem-solving is at the heart of what I do. Whether it is debugging a server issue, configuring
+              cloud resources or designing a responsive web page, I approach every challenge with curiosity and patience.
+            </p>
+            <p>
+              I believe in continuous learning. I regularly explore new tools, practise hands-on labs and work on
+              projects to strengthen my skills and keep up with the fast-moving world of cloud and DevOps.
+            </p>
+          </div>
+
+          <div class="info-card reveal">
+            <ul>
+              <li><span class="label">Name</span><span class="value">Your Name</span></li>
+              <li><span class="label">Location</span><span class="value">Your City</span></li>
+              <li><span class="label">Qualification</span><span class="value">Your Degree</span></li>
+              <li><span class="label">College</span><span class="value">Your College</span></li>
+              <li><span class="label">Professional Interests</span><span class="value">Your Interests</span></li>
+              <li><span class="label">Career Objective</span><span class="value">Your Career Objective</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TECHNICAL SKILLS SECTION
+         ✏️ EDIT: To rename a skill, change the text inside <span class="skill-name">.
+         To change an icon, replace the emoji inside <span class="skill-icon">.
+         To add a skill, copy one full <div class="skill-card"> block and paste it in the same grid.
+         To remove a skill, delete its <div class="skill-card"> block.
+         ========================================================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Technical Skills</h2>
+          <p>Technologies and tools I work with</p>
+        </div>
+
+        <!-- Cloud Computing -->
+        <div class="skill-category reveal">
+          <h3>Cloud Computing</h3>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">☁️</span><span class="skill-name">Amazon Web Services (AWS)</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🖥️</span><span class="skill-name">Amazon EC2</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🪣</span><span class="skill-name">Amazon S3</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🔐</span><span class="skill-name">IAM</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🌐</span><span class="skill-name">VPC</span></div>
+          </div>
+        </div>
+
+        <!-- Operating Systems -->
+        <div class="skill-category reveal">
+          <h3>Operating Systems</h3>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🐧</span><span class="skill-name">Linux</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🪟</span><span class="skill-name">Windows Server</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">⌨️</span><span class="skill-name">Command Line Interface</span></div>
+          </div>
+        </div>
+
+        <!-- Programming and Web Technologies -->
+        <div class="skill-category reveal">
+          <h3>Programming and Web Technologies</h3>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">📄</span><span class="skill-name">HTML</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🎨</span><span class="skill-name">CSS</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">⚡</span><span class="skill-name">JavaScript</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🐍</span><span class="skill-name">Python</span></div>
+          </div>
+        </div>
+
+        <!-- DevOps and Other Tools -->
+        <div class="skill-category reveal">
+          <h3>DevOps and Other Tools</h3>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🔀</span><span class="skill-name">Git and GitHub</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🐳</span><span class="skill-name">Docker</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🛠️</span><span class="skill-name">Jenkins</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">📡</span><span class="skill-name">Networking</span></div>
+            <div class="skill-card"><span class="skill-icon" aria-hidden="true">🗄️</span><span class="skill-name">IIS Web Server</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. EDUCATION SECTION (VERTICAL TIMELINE)
+         ✏️ EDIT: Replace all "Your ..." placeholders with your real details.
+         To add another entry, copy one full <div class="timeline-item"> block.
+         ========================================================= -->
+    <section id="education">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Education</h2>
+          <p>My academic journey</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Graduation / Diploma -->
+          <div class="timeline-item reveal">
+            <div class="timeline-card">
+              <h3>Your Degree</h3>
+              <p class="sub">Graduation / Diploma</p>
+              <ul>
+                <li><strong>College:</strong> Your College Name</li>
+                <li><strong>University:</strong> Your University Name</li>
+                <li><strong>Duration:</strong> Your Academic Year</li>
+                <li><strong>CGPA / Percentage:</strong> Your Score</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Higher Secondary Education -->
+          <div class="timeline-item reveal">
+            <div class="timeline-card">
+              <h3>Higher Secondary Education</h3>
+              <p class="sub">Your College Name</p>
+              <ul>
+                <li><strong>Passing Year:</strong> Your Passing Year</li>
+                <li><strong>Percentage:</strong> Your Percentage</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Secondary Education -->
+          <div class="timeline-item reveal">
+            <div class="timeline-card">
+              <h3>Secondary Education</h3>
+              <p class="sub">Your School Name</p>
+              <ul>
+                <li><strong>Passing Year:</strong> Your Passing Year</li>
+                <li><strong>Percentage:</strong> Your Percentage</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PROJECTS AND DEMONSTRATION SECTION
+         ✏️ EDIT: Change titles, descriptions, technology badges and features.
+         🔗 EDIT: Replace each GitHub and Live Demo link ("#" placeholders below)
+            with your real URLs. Look for the "REPLACE_WITH_..." text.
+         To add a project, copy one full <article class="project-card"> block.
+         ========================================================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Projects</h2>
+          <p>Hands-on work and live demonstrations</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal">
+            <h3>Personal Portfolio Deployment on AWS</h3>
+            <p class="desc">A responsive personal portfolio website deployed on an AWS EC2 Windows Server instance using IIS Web Server.</p>
+            <div class="badges">
+              <span class="badge">AWS EC2</span><span class="badge">Windows Server</span><span class="badge">IIS</span>
+              <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span>
+            </div>
+            <h4>Key Features</h4>
+            <ul class="features">
+              <!-- ✏️ EDIT: Replace these with your actual features -->
+              <li>Responsive layout for all screen sizes</li>
+              <li>Hosted on an EC2 Windows Server instance</li>
+              <li>Served through IIS Web Server</li>
+            </ul>
+            <div class="project-links">
+              <!-- 🔗 REPLACE_WITH_GITHUB_REPOSITORY_URL -->
+              <a class="btn btn-outline btn-sm" href="https://github.com/your-github-username/your-repository" target="_blank" rel="noopener noreferrer">GitHub Source Code</a>
+              <!-- 🔗 REPLACE_WITH_LIVE_DEMO_URL -->
+              <a class="btn btn-primary btn-sm" href="https://your-live-demo-url.example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal">
+            <h3>Static Website Hosting</h3>
+            <p class="desc">Your Project Description.</p>
+            <div class="badges">
+              <!-- ✏️ EDIT: Replace with your technologies -->
+              <span class="badge">Your Technologies</span>
+            </div>
+            <h4>Key Features</h4>
+            <ul class="features">
+              <li>Your Feature 1</li>
+              <li>Your Feature 2</li>
+              <li>Your Feature 3</li>
+            </ul>
+            <div class="project-links">
+              <!-- 🔗 REPLACE_WITH_GITHUB_REPOSITORY_URL -->
+              <a class="btn btn-outline btn-sm" href="https://github.com/your-github-username/your-repository" target="_blank" rel="noopener noreferrer">GitHub Source Code</a>
+              <!-- 🔗 REPLACE_WITH_LIVE_DEMO_URL -->
+              <a class="btn btn-primary btn-sm" href="https://your-live-demo-url.example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal">
+            <h3>Your Project Name</h3>
+            <p class="desc">Your Project Description.</p>
+            <div class="badges">
+              <!-- ✏️ EDIT: Replace with your technologies -->
+              <span class="badge">Your Technologies</span>
+            </div>
+            <h4>Key Features</h4>
+            <ul class="features">
+              <li>Your Feature 1</li>
+              <li>Your Feature 2</li>
+              <li>Your Feature 3</li>
+            </ul>
+            <div class="project-links">
+              <!-- 🔗 REPLACE_WITH_GITHUB_REPOSITORY_URL -->
+              <a class="btn btn-outline btn-sm" href="https://github.com/your-github-username/your-repository" target="_blank" rel="noopener noreferrer">GitHub Source Code</a>
+              <!-- 🔗 REPLACE_WITH_LIVE_DEMO_URL -->
+              <a class="btn btn-primary btn-sm" href="https://your-live-demo-url.example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CERTIFICATIONS AND ACHIEVEMENTS SECTION
+         ✏️ EDIT: Add ONLY certifications you have actually earned.
+         To add another certification, copy one full <article class="cert-card"> block.
+         🔗 EDIT: Replace the "Verify Certificate" link with your credential URL.
+         ========================================================= -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Certifications &amp; Achievements</h2>
+          <p>Verified learning and accomplishments</p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <h3>Your Certification Name</h3>
+            <ul>
+              <li><strong>Issuing Organization:</strong> Your Organization</li>
+              <li><strong>Issue Date:</strong> Your Certification Date</li>
+              <li><strong>Credential ID:</strong> Your Credential ID</li>
+            </ul>
+            <!-- 🔗 REPLACE_WITH_CERTIFICATE_VERIFICATION_URL -->
+            <a class="btn btn-outline btn-sm" href="https://your-certificate-verification-url.example.com" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+          </article>
+
+          <article class="cert-card reveal">
+            <h3>Your Certification Name</h3>
+            <ul>
+              <li><strong>Issuing Organization:</strong> Your Organization</li>
+              <li><strong>Issue Date:</strong> Your Certification Date</li>
+              <li><strong>Credential ID:</strong> Your Credential ID</li>
+            </ul>
+            <!-- 🔗 REPLACE_WITH_CERTIFICATE_VERIFICATION_URL -->
+            <a class="btn btn-outline btn-sm" href="https://your-certificate-verification-url.example.com" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+          </article>
+        </div>
+
+        <!-- Additional space: training, internships, workshops, hackathons, achievements -->
+        <h3 class="extra-title reveal">Training, Internships &amp; More</h3>
+        <div class="extra-grid">
+          <!-- ✏️ EDIT: Replace each placeholder with real entries, or delete cards you don't need -->
+          <div class="extra-card reveal"><h4>Training Programs</h4><p>Your Training Program Details</p></div>
+          <div class="extra-card reveal"><h4>Internships</h4><p>Your Internship Details</p></div>
+          <div class="extra-card reveal"><h4>Workshops</h4><p>Your Workshop Details</p></div>
+          <div class="extra-card reveal"><h4>Hackathons</h4><p>Your Hackathon Details</p></div>
+          <div class="extra-card reveal"><h4>Achievements</h4><p>Your Achievement Details</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT SECTION
+         ✏️ EDIT: Replace the contact details below.
+         ✏️ EDIT: Set your real email in the "RECIPIENT_EMAIL" variable in the script
+            at the bottom of this file so the contact form works.
+         ========================================================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Contact Me</h2>
+          <p>Let's connect — I'd love to hear from you</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-list reveal">
+            <div class="contact-item">
+              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <div><div class="ci-label">Email</div><div class="ci-value">Your Email Address</div></div>
+            </div>
+            <div class="contact-item">
+              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <div><div class="ci-label">Phone</div><div class="ci-value">Your Mobile Number</div></div>
+            </div>
+            <div class="contact-item">
+              <span class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><div class="ci-label">Location</div><div class="ci-value">Your City</div></div>
+            </div>
+            <div class="contact-item">
+              <span class="ci-icon"><svg class="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+              <div><div class="ci-label">LinkedIn</div><div class="ci-value"><a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer">Your LinkedIn Profile</a></div></div>
+            </div>
+            <div class="contact-item">
+              <span class="ci-icon"><svg class="filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 12 .5z"/></svg></span>
+              <div><div class="ci-label">GitHub</div><div class="ci-value"><a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer">Your GitHub Profile</a></div></div>
+            </div>
+          </div>
+
+          <!-- Contact form: validated in JavaScript, then opens the visitor's email app (mailto). -->
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" name="name" autocomplete="name" placeholder="Your Name" />
+              <div class="error-msg" id="errName" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Your Email</label>
+              <input type="email" id="cEmail" name="email" autocomplete="email" placeholder="Your Email" />
+              <div class="error-msg" id="errEmail" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="cSubject">Subject</label>
+              <input type="text" id="cSubject" name="subject" placeholder="Subject" />
+              <div class="error-msg" id="errSubject" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" placeholder="Write your message here..."></textarea>
+              <div class="error-msg" id="errMessage" role="alert"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">✉ Send Message</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER SECTION
+       ✏️ EDIT: Name, description, email and copyright text.
+       ========================================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="gradient-text">Your Name</h3>
+          <!-- ✏️ EDIT: Short professional description -->
+          <p>Aspiring Cloud Engineer passionate about cloud computing, DevOps and web development.</p>
+          <div class="social-row" style="margin-top:16px;">
+            <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Get in Touch</h3>
+          <!-- ✏️ EDIT: Replace both the link and the visible text with your email -->
+          <p><a href="mailto:your.email@example.com">Your Email Address</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <!-- ✏️ EDIT: Replace "Your Name". The year is set to 2026 as requested. -->
+          <div>© 2026 Your Name. All Rights Reserved.</div>
+          <div>Designed and Developed by Your Name.</div>
+        </div>
+        <button class="to-top" id="toTop" type="button">↑ Back to Top</button>
+      </div>
     </div>
-    <div>
-      <h4>Email</h4>
-      <p><a href="mailto:shreyalatke25@gmail.com" style="color:var(--muted)">shreyalatke25@gmail.com</a></p>
-      <a class="btn" href="#home" style="margin-top:16px">Back to Top</a>
-    </div>
-  </div>
-  <div class="fbot">
-    <span>© 2026 Shreya Latke. All Rights Reserved.</span>
-    <span>Designed and Developed by Shreya Latke.</span>
-  </div>
-</div>
-</footer>
+  </footer>
 
-<script>
-/* ===== SETTINGS YOU MAY EDIT ===== */
-const phrases = ["Cloud Computing", "DevOps", "Web Development"]; // CHANGE: animated interests
-const CONTACT_EMAIL = "shreyalatke25@gmail.com";                   // CHANGE: where contact-form emails go
+  <script>
+    /* =========================================================
+       JAVASCRIPT
+       ========================================================= */
 
-/* ===== THEME TOGGLE (remembers choice when the browser allows it) ===== */
-const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
-function setTheme(t){ root.dataset.theme = t; themeBtn.textContent = t === "dark" ? "🌙" : "☀️"; try{ localStorage.setItem("theme", t); }catch(e){} }
-let saved = null; try{ saved = localStorage.getItem("theme"); }catch(e){}
-setTheme(saved || "dark");
-themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    /* ---------------------------------------------------------
+       ✏️ EDIT: SETTINGS YOU CAN CHANGE
+       --------------------------------------------------------- */
+    // The email address that receives messages from the contact form.
+    var RECIPIENT_EMAIL = "your.email@example.com";
 
-/* ===== MOBILE MENU ===== */
-const links = document.getElementById("links"), menuBtn = document.getElementById("menuBtn");
-menuBtn.onclick = () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
-links.addEventListener("click", e => { if(e.target.tagName === "A"){ links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+    // Interests shown in the animated text in the hero section.
+    var typedWords = ["Cloud Computing", "DevOps", "Web Development"];
 
-/* ===== ACTIVE NAV LINK ===== */
-const navLinks = [...links.querySelectorAll("a")];
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  if(e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-}), { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("main section").forEach(s => spy.observe(s));
+    /* ---------------------------------------------------------
+       A. THEME TOGGLE (light / dark) - remembered in the browser
+       --------------------------------------------------------- */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      var saved = null;
+      try { saved = localStorage.getItem("portfolio-theme"); } catch (e) {}
+      if (saved === "light" || saved === "dark") { root.setAttribute("data-theme", saved); }
 
-/* ===== SECTION ENTRANCE ANIMATION ===== */
-const rev = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("show"); rev.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => rev.observe(el));
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+      });
+    })();
 
-/* ===== SCROLL PROGRESS BAR ===== */
-const bar = document.getElementById("bar");
-addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+    /* ---------------------------------------------------------
+       B. MOBILE HAMBURGER MENU
+       --------------------------------------------------------- */
+    (function () {
+      var hamburger = document.getElementById("hamburger");
+      var links = document.getElementById("navLinks");
 
-/* ===== TYPING ANIMATION ===== */
-const typed = document.getElementById("typed"); let p = 0, c = 0, del = false;
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){ typed.textContent = phrases.join(", "); }
-else (function tick(){
-  const w = phrases[p];
-  typed.textContent = w.slice(0, c += del ? -1 : 1);
-  let d = del ? 45 : 90;
-  if(!del && c === w.length){ del = true; d = 1400; }
-  else if(del && c === 0){ del = false; p = (p + 1) % phrases.length; d = 400; }
-  setTimeout(tick, d);
-})();
+      function closeMenu() {
+        links.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Open menu");
+      }
 
-/* ===== PROFILE PHOTO FALLBACK (shows a blank circle if profile.jpg is missing) ===== */
-document.querySelector(".photo img").addEventListener("error", e => { e.target.removeAttribute("alt"); });
+      hamburger.addEventListener("click", function () {
+        var open = links.classList.toggle("open");
+        hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+        hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
 
-/* ===== CONTACT FORM (mailto, with validation) ===== */
-const form = document.getElementById("form"), status = document.getElementById("status");
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const [n, em, s, m] = ["fn","fe","fs","fm"].map(id => document.getElementById(id));
-  const rules = [
-    [n, n.value.trim().length >= 2, "Enter your name (at least 2 characters)."],
-    [em, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()), "Enter a valid email address."],
-    [s, s.value.trim().length >= 3, "Enter a subject (at least 3 characters)."],
-    [m, m.value.trim().length >= 10, "Enter a message (at least 10 characters)."]
-  ];
-  let ok = true;
-  rules.forEach(([f, valid, msg]) => { f.parentElement.querySelector(".err").textContent = valid ? "" : msg; f.setAttribute("aria-invalid", !valid); if(!valid) ok = false; });
-  if(!ok){ status.textContent = "Please fix the highlighted fields."; return; }
-  const body = encodeURIComponent(m.value.trim() + "\n\nFrom: " + n.value.trim() + " (" + em.value.trim() + ")");
-  status.textContent = "Opening your email app. Press Send there to deliver the message.";
-  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(s.value.trim()) + "&body=" + body;
-});
-</script>
+      // Close menu after choosing a link
+      links.addEventListener("click", function (e) {
+        if (e.target.closest("a")) { closeMenu(); }
+      });
+
+      // Close with the Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeMenu(); }
+      });
+
+      // Reset when resizing to desktop
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 860) { closeMenu(); }
+      });
+    })();
+
+    /* ---------------------------------------------------------
+       C. ACTIVE NAV LINK + STICKY NAV SHADOW
+       --------------------------------------------------------- */
+    (function () {
+      var navbar = document.getElementById("navbar");
+      var sections = document.querySelectorAll("main section[id]");
+      var navLinks = document.querySelectorAll(".nav-link");
+
+      function onScroll() {
+        navbar.classList.toggle("scrolled", window.scrollY > 10);
+
+        var marker = window.scrollY + 140;
+        var currentId = sections[0].id;
+        sections.forEach(function (sec) {
+          if (marker >= sec.offsetTop) { currentId = sec.id; }
+        });
+        // If scrolled to the very bottom, highlight the last section
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+          currentId = sections[sections.length - 1].id;
+        }
+        navLinks.forEach(function (link) {
+          var active = link.getAttribute("href") === "#" + currentId;
+          link.classList.toggle("active", active);
+          if (active) { link.setAttribute("aria-current", "true"); }
+          else { link.removeAttribute("aria-current"); }
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+    })();
+
+    /* ---------------------------------------------------------
+       D. TYPING ANIMATION (hero section)
+       --------------------------------------------------------- */
+    (function () {
+      var el = document.getElementById("typed");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { el.textContent = typedWords.join(", "); return; }
+
+      var wordIndex = 0, charIndex = 0, deleting = false;
+
+      function tick() {
+        var word = typedWords[wordIndex];
+        el.textContent = word.substring(0, charIndex);
+        var delay = deleting ? 45 : 90;
+
+        if (!deleting && charIndex === word.length) {
+          deleting = true; delay = 1400;
+        } else if (deleting && charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % typedWords.length;
+          delay = 350;
+        } else {
+          charIndex += deleting ? -1 : 1;
+        }
+        setTimeout(tick, delay);
+      }
+      tick();
+    })();
+
+    /* ---------------------------------------------------------
+       E. SECTION ENTRANCE ANIMATIONS
+       --------------------------------------------------------- */
+    (function () {
+      var items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(function (i) { i.classList.add("visible"); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (i) { observer.observe(i); });
+    })();
+
+    /* ---------------------------------------------------------
+       F. CONTACT FORM: validation + mailto
+          No backend is used, so the message is sent by opening the
+          visitor's own email app. We never claim the message was sent.
+       --------------------------------------------------------- */
+    (function () {
+      var form = document.getElementById("contactForm");
+      var status = document.getElementById("formStatus");
+
+      var fields = {
+        name:    { input: document.getElementById("cName"),    error: document.getElementById("errName") },
+        email:   { input: document.getElementById("cEmail"),   error: document.getElementById("errEmail") },
+        subject: { input: document.getElementById("cSubject"), error: document.getElementById("errSubject") },
+        message: { input: document.getElementById("cMessage"), error: document.getElementById("errMessage") }
+      };
+
+      function setError(key, text) {
+        var f = fields[key];
+        f.error.textContent = text;
+        f.input.parentNode.classList.toggle("invalid", !!text);
+        if (text) { f.input.setAttribute("aria-invalid", "true"); }
+        else { f.input.removeAttribute("aria-invalid"); }
+      }
+
+      function validate() {
+        var ok = true;
+        var name = fields.name.input.value.trim();
+        var email = fields.email.input.value.trim();
+        var subject = fields.subject.input.value.trim();
+        var message = fields.message.input.value.trim();
+
+        if (name.length < 2) { setError("name", "Please enter your name (at least 2 characters)."); ok = false; }
+        else { setError("name", ""); }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError("email", "Please enter a valid email address."); ok = false; }
+        else { setError("email", ""); }
+
+        if (subject.length < 3) { setError("subject", "Please enter a subject (at least 3 characters)."); ok = false; }
+        else { setError("subject", ""); }
+
+        if (message.length < 10) { setError("message", "Please write a message (at least 10 characters)."); ok = false; }
+        else { setError("message", ""); }
+
+        return ok;
+      }
+
+      // Clear an error as soon as the visitor starts fixing it
+      Object.keys(fields).forEach(function (key) {
+        fields[key].input.addEventListener("input", function () {
+          if (fields[key].error.textContent) { validate(); }
+        });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        status.textContent = "";
+
+        if (!validate()) {
+          status.textContent = "Please fix the highlighted fields and try again.";
+          var firstInvalid = form.querySelector(".invalid input, .invalid textarea");
+          if (firstInvalid) { firstInvalid.focus(); }
+          return;
+        }
+
+        var name = fields.name.input.value.trim();
+        var email = fields.email.input.value.trim();
+        var subject = fields.subject.input.value.trim();
+        var message = fields.message.input.value.trim();
+
+        var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
+        var mailto = "mailto:" + encodeURIComponent(RECIPIENT_EMAIL) +
+                     "?subject=" + encodeURIComponent(subject) +
+                     "&body=" + encodeURIComponent(body);
+
+        status.textContent = "Opening your email app. Please press Send there to deliver your message.";
+        window.location.href = mailto;
+      });
+    })();
+
+    /* ---------------------------------------------------------
+       G. BACK TO TOP BUTTON
+       --------------------------------------------------------- */
+    document.getElementById("toTop").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
